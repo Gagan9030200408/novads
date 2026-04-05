@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA DIGITAL SERVICES — Nellore</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Exo+2:wght@100;300;400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --neon-blue: #83eaff;
+      --neon-gold: #ffd700;
+      --neon-green: #25d366;
+      --deep-navy: #020b18;
+      --mid-navy: #041428;
+      --glass: rgba(0, 180, 255, 0.06);
+      --text-primary: #e8f4ff;
+      --text-dim: #5a8aaa;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--deep-navy);
+      color: var(--text-primary);
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CUSTOM CURSOR (desktop only) ── */
+    .cursor {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background: var(--neon-blue);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 12px var(--neon-blue), 0 0 30px var(--neon-blue);
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(0, 212, 255, 0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width .2s, height .2s, border-color .2s;
+    }
+
+    @media (pointer: coarse) {
+      body {
+        cursor: auto;
+      }
+
+      .cursor,
+      .cursor-ring {
+        display: none;
+      }
+    }
+
+    /* ── STARS ── */
+    #stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* ── NOISE ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* ════ NAVBAR ════ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 60px;
+      background: linear-gradient(to bottom, rgba(2, 11, 24, 0.97), transparent);
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-logo {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      z-index: 201;
+      position: relative;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: var(--text-dim);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--neon-blue);
+      transform: scaleX(0);
+      transition: transform .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--neon-blue);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      padding: 10px 26px;
+      border: 1px solid var(--neon-blue);
+      color: var(--neon-blue);
+      text-decoration: none;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      transition: color .3s;
+    }
+
+    .nav-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--neon-blue);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+      z-index: -1;
+    }
+
+    .nav-cta:hover {
+      color: var(--deep-navy);
+    }
+
+    .nav-cta:hover::before {
+      transform: scaleX(1);
+    }
+
+    #solar-background-card {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      opacity: 1;
+      transform: translateY(0) rotate(0deg) !important;
+    }
+
+    #solar-background-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+
+      /* Image Configuration */
+      background-image: url('solar.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      /* FIXED VISIBILITY: This is now always 0.12 */
+      opacity: 0.12 !important;
+      visibility: visible !important;
+      display: block !important;
+
+      transition: none !important;
+      /* Prevents it from fading in/out on hover */
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* 3. Disable any existing hover effects that might hide it */
+    #solar-background-card:hover::before {
+      opacity: 0.12 !important;
+      /* Keeps it exactly the same on hover */
+    }
+
+    #net-background-card {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      opacity: 1;
+      transform: translateY(0) rotate(0deg) !important;
+    }
+
+    #net-background-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+
+      /* Image Configuration */
+      background-image: url('wifi.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      /* FIXED VISIBILITY: This is now always 0.12 */
+      opacity: 0.12 !important;
+      visibility: visible !important;
+      display: block !important;
+
+      transition: none !important;
+      /* Prevents it from fading in/out on hover */
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* 3. Disable any existing hover effects that might hide it */
+    #net-background-card:hover::before {
+      opacity: 0.12 !important;
+      /* Keeps it exactly the same on hover */
+    }
+
+    #ro-background-card {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      opacity: 1;
+      transform: translateY(0) rotate(0deg) !important;
+    }
+
+    #ro-background-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+
+      /* Image Configuration */
+      background-image: url('ro.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      /* FIXED VISIBILITY: This is now always 0.12 */
+      opacity: 0.12 !important;
+      visibility: visible !important;
+      display: block !important;
+
+      transition: none !important;
+      /* Prevents it from fading in/out on hover */
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* 3. Disable any existing hover effects that might hide it */
+    #ro-background-card:hover::before {
+      opacity: 0.12 !important;
+      /* Keeps it exactly the same on hover */
+    }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      z-index: 201;
+      position: relative;
+      background: none;
+      border: none;
+    }
+
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--neon-blue);
+      transition: transform .35s ease, opacity .35s ease, width .35s ease;
+      transform-origin: center;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+      width: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ── MOBILE DRAWER ── */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 199;
+      background: rgba(2, 11, 24, 0.97);
+      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+      transform: translateX(100%);
+      transition: transform .4s cubic-bezier(.77, 0, .18, 1);
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    .mobile-menu a {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-decoration: none;
+      position: relative;
+      transition: color .3s;
+    }
+
+    .mobile-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--neon-blue);
+      transform: scaleX(0);
+      transition: transform .3s;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--neon-blue);
+    }
+
+    .mobile-menu a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .mob-divider {
+      width: 60px;
+      height: 1px;
+      background: rgba(0, 212, 255, 0.2);
+    }
+
+    .mob-cta {
+      padding: 14px 40px !important;
+      border: 1px solid var(--neon-blue) !important;
+      color: var(--neon-blue) !important;
+      font-size: 0.9rem !important;
+    }
+
+    .mob-whatsapp {
+      display: flex !important;
+      align-items: center;
+      gap: 10px;
+      background: var(--neon-green) !important;
+      color: #fff !important;
+      padding: 14px 32px !important;
+      border-radius: 50px !important;
+      font-family: 'Exo 2', sans-serif !important;
+      font-size: 0.85rem !important;
+      letter-spacing: 0.1em !important;
+      font-weight: 700 !important;
+    }
+
+    .mob-whatsapp::after {
+      display: none !important;
+    }
+
+    /* ════ HERO ════ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 20px;
+      overflow: hidden;
+    }
+
+    .globe-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      animation: globeSpin 18s linear infinite;
+    }
+
+    @keyframes globeSpin {
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    .globe-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 212, 255, 0.12);
+    }
+
+    .globe-ring:nth-child(1) {
+      transform: rotateX(75deg);
+      animation: ringPulse 3s ease-in-out infinite;
+    }
+
+    .globe-ring:nth-child(2) {
+      transform: rotateX(60deg) rotateY(30deg);
+      animation: ringPulse 3s ease-in-out infinite .5s;
+    }
+
+    .globe-ring:nth-child(3) {
+      transform: rotateX(40deg) rotateY(70deg);
+      animation: ringPulse 3s ease-in-out infinite 1s;
+    }
+
+    .globe-ring:nth-child(4) {
+      transform: rotateX(20deg) rotateY(120deg);
+      animation: ringPulse 3s ease-in-out infinite 1.5s;
+    }
+
+    @keyframes ringPulse {
+
+      0%,
+      100% {
+        border-color: rgba(0, 212, 255, 0.12)
+      }
+
+      50% {
+        border-color: rgba(0, 212, 255, 0.35)
+      }
+    }
+
+    .burst-lines {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 800px;
+      height: 800px;
+      transform: translate(-50%, -50%);
+      animation: burstSpin 30s linear infinite reverse;
+    }
+
+    @keyframes burstSpin {
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    .burst-line {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1px;
+      height: 400px;
+      transform-origin: top center;
+      background: linear-gradient(to bottom, rgba(0, 212, 255, 0.3), transparent);
+    }
+
+    .hero-eyebrow {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      margin-bottom: 20px;
+      animation: fadeUp 1s ease both;
+    }
+
+    .hero-title-1 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.2rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      animation: fadeUp 1s ease .2s both;
+
+      transform: skewX(-5deg);
+      /* slant */
+    }
+
+    /* TEXT STYLE */
+    .hero-title-1 span {
+      position: relative;
+      display: block;
+
+      background: linear-gradient(to bottom,
+          #ffff66 0%,
+          #ffe600 15%,
+          #ffcc00 30%,
+          #ff9900 50%,
+          #cc6600 75%,
+          #993d00 100%);
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+      overflow: hidden;
+    }
+
+    /* ⭐ STAR */
+    .hero-title-1 span .star {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      fill: white;
+
+      filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #ffd700) drop-shadow(0 0 14px #ffae00);
+
+      animation: orbit 8s linear infinite;
+      opacity: 0;
+    }
+
+    /* 🌀 SMOOTH MOTION */
+    @keyframes orbit {
+      0% {
+        transform: translate(200%, 200%) scale(0.5) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      25% {
+        transform: translate(60%, 100%) scale(1) rotate(-90deg);
+      }
+
+      50% {
+        transform: translate(-40%, 30%) scale(1.2) rotate(-180deg);
+      }
+
+      75% {
+        transform: translate(-180%, -20%) scale(1) rotate(-270deg);
+      }
+
+      90% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(-340%, -120%) scale(0.5) rotate(-360deg);
+        opacity: 0;
+      }
+    }
+
+    /* (OPTIONAL) Bottom highlight without border glitch */
+    .hero-title-1 span::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 3px;
+      z-index: -1;
+
+      color: transparent;
+      -webkit-text-stroke: 2px #ffff66;
+    }
+
+    .hero-title-2 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.2rem, 1vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      animation: fadeUp 1s ease .2s both;
+    }
+
+    .hero-title-2 span {
+      display: block;
+      background: linear-gradient(135deg, #ffffff 0%, var(--neon-blue) 50%, var(--neon-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 30px white);
+    }
+
+    .hero-tagline {
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 500;
+      font-size: clamp(0.9rem, 2vw, 1.2rem);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 16px;
+      animation: fadeUp 1s ease .4s both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      margin-top: 50px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 1s ease .6s both;
+    }
+
+    .btn-primary {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      padding: 16px 40px;
+      text-transform: uppercase;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--neon-blue), #0080ff);
+      color: var(--deep-navy);
+      font-weight: 700;
+      box-shadow: 0 0 30px rgba(0, 212, 255, 0.4), 0 0 80px rgba(0, 212, 255, 0.1);
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 50px rgba(0, 212, 255, 0.6);
+    }
+
+    .btn-ghost {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      padding: 16px 40px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      color: var(--neon-blue);
+      transition: border-color .3s, background .3s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--neon-blue);
+      background: rgba(0, 212, 255, 0.08);
+    }
+
+    .btn-whatsapp-hero {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      padding: 16px 32px;
+      text-transform: uppercase;
+      text-decoration: none;
+      background: #25d366;
+      color: #fff;
+      font-weight: 700;
+      transition: transform .3s, box-shadow .3s;
+      box-shadow: 0 0 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp-hero:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 40px rgba(37, 211, 102, 0.5);
+    }
+
+    .scroll-ind {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 1s ease 1.2s both;
+    }
+
+    .scroll-ind span {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--text-dim);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--neon-blue), transparent);
+      animation: scrollBounce 1.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollBounce {
+
+      0%,
+      100% {
+        transform: scaleY(1);
+        opacity: 1
+      }
+
+      50% {
+        transform: scaleY(.5);
+        opacity: .4
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    /* ════ STATS ════ */
+    .stats-bar {
+      position: relative;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.5);
+      border-top: 1px solid rgba(0, 212, 255, 0.15);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+      padding: 18px 0;
+      overflow: hidden;
+    }
+
+    .stats-track {
+      display: flex;
+      gap: 80px;
+      width: max-content;
+      animation: tickerMove 20s linear infinite;
+    }
+
+    @keyframes tickerMove {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      white-space: nowrap;
+    }
+
+    .stat-num {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.4rem;
+      color: var(--neon-gold);
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .stat-sep {
+      color: rgba(0, 212, 255, 0.2);
+      font-size: 1.5rem;
+    }
+
+    /* ════ SECTION ════ */
+    section {
+      position: relative;
+      z-index: 2;
+      padding: 120px 60px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-eyebrow {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.5em;
+      color: var(--neon-blue);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #fff 0%, var(--neon-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-line {
+      width: 60px;
+      height: 2px;
+      margin: 20px auto 0;
+      background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+    }
+
+    /* ════ SERVICES ════ */
+    #services {
+      background: linear-gradient(180deg, var(--deep-navy) 0%, var(--mid-navy) 100%);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      position: relative;
+      padding: 50px 40px 40px;
+      background: var(--glass);
+      border: 1px solid rgba(0, 212, 255, 0.1);
+      backdrop-filter: blur(20px);
+      transition: transform .4s ease, border-color .4s;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+      transform: scaleX(0);
+      transition: transform .5s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0, 212, 255, 0.35);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card-icon-wrap {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      margin-bottom: 32px;
+      perspective: 600px;
+    }
+
+    .card-icon-3d {
+      width: 90px;
+      height: 90px;
+      transform-style: preserve-3d;
+      animation: iconFloat 4s ease-in-out infinite;
+    }
+
+    .service-card:nth-child(1) .card-icon-3d {
+      animation-delay: 0s;
+    }
+
+    .service-card:nth-child(2) .card-icon-3d {
+      animation-delay: 1.3s;
+    }
+
+    .service-card:nth-child(3) .card-icon-3d {
+      animation-delay: 2.6s;
+    }
+
+    @keyframes iconFloat {
+
+      0%,
+      100% {
+        transform: rotateY(0deg) rotateX(5deg) translateY(0)
+      }
+
+      25% {
+        transform: rotateY(15deg) rotateX(-5deg) translateY(-8px)
+      }
+
+      75% {
+        transform: rotateY(-15deg) rotateX(8deg) translateY(4px)
+      }
+    }
+
+    .icon-face {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      border-radius: 16px;
+    }
+
+    .icon-face.front {
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 80, 255, 0.1));
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      box-shadow: 0 0 40px rgba(0, 212, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .card-tag {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      color: var(--neon-blue);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    .card-desc {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--text-dim);
+      margin-bottom: 28px;
+    }
+
+    .card-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #7aa8c4;
+    }
+
+    .card-features li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--neon-blue);
+      flex-shrink: 0;
+      box-shadow: 0 0 8px var(--neon-blue);
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 30px;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      text-decoration: none;
+      transition: gap .3s;
+    }
+
+    .card-cta:hover {
+      gap: 16px;
+    }
+
+    .card-cta svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .card-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .4s;
+    }
+
+    .service-card:hover .card-glow {
+      opacity: 1;
+    }
+
+    .solar-card .card-glow {
+      width: 150px;
+      height: 150px;
+      background: #ffb30040;
+      bottom: -30px;
+      right: -30px;
+    }
+
+    .internet-card .card-glow {
+      width: 150px;
+      height: 150px;
+      background: #00d4ff30;
+      bottom: -30px;
+      right: -30px;
+    }
+
+    .ro-card .card-glow {
+      width: 150px;
+      height: 150px;
+      background: #00ff8840;
+      bottom: -30px;
+      right: -30px;
+    }
+
+    /* ════ WHY US ════ */
+    #why {
+      background: var(--deep-navy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #why::before {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.04) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .why-card {
+      padding: 36px 28px;
+      text-align: center;
+      border: 1px solid rgba(0, 212, 255, 0.08);
+      background: rgba(0, 10, 30, 0.4);
+      transition: border-color .3s, transform .3s;
+    }
+
+    .why-card:hover {
+      border-color: rgba(0, 212, 255, 0.3);
+      transform: translateY(-6px);
+    }
+
+    .why-icon {
+      font-size: 2.4rem;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .why-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      color: var(--neon-gold);
+    }
+
+    .why-text {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--text-dim);
+    }
+
+    /* ════ CTA BANNER ════ */
+    #cta {
+      background: linear-gradient(135deg, rgba(0, 60, 120, 0.6), rgba(0, 20, 60, 0.8));
+      border-top: 1px solid rgba(0, 212, 255, 0.15);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+      text-align: center;
+      padding: 100px 60px;
+    }
+
+    .cta-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .cta-sub {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1rem;
+      color: var(--text-dim);
+      letter-spacing: 0.15em;
+      margin-bottom: 44px;
+    }
+
+    .cta-form {
+      display: flex;
+      gap: 0;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .cta-input {
+      flex: 1;
+      padding: 16px 22px;
+      background: rgba(0, 20, 50, 0.8);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      border-right: none;
+      color: var(--text-primary);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color .3s;
+    }
+
+    .cta-input:focus {
+      border-color: var(--neon-blue);
+    }
+
+    .cta-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .cta-submit {
+      padding: 16px 32px;
+      background: var(--neon-blue);
+      color: var(--deep-navy);
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background .3s;
+    }
+
+    .cta-submit:hover {
+      background: #00aadd;
+    }
+
+    /* ════ GOOGLE MAP ════ */
+    #map-section {
+      position: relative;
+      z-index: 2;
+      padding: 0;
+      background: var(--deep-navy);
+    }
+
+    .map-header {
+      text-align: center;
+      padding: 80px 60px 50px;
+    }
+
+    .map-frame-wrap {
+      position: relative;
+      height: 460px;
+      border-top: 1px solid rgba(0, 212, 255, 0.15);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+    }
+
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: invert(92%) hue-rotate(180deg) saturate(0.7) brightness(0.85);
+    }
+
+    .map-overlay-label {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(2, 11, 24, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 212, 255, 0.25);
+      padding: 10px 24px;
+      white-space: nowrap;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: var(--neon-blue);
+      text-transform: uppercase;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .map-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon-blue);
+      flex-shrink: 0;
+      animation: pulseDot 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.6)
+      }
+
+      50% {
+        box-shadow: 0 0 0 8px rgba(0, 212, 255, 0)
+      }
+    }
+
+    .map-directions-btn {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(2, 11, 24, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      color: var(--neon-blue);
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      padding: 10px 20px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .map-directions-btn:hover {
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    /* ════ CONTACT ════ */
+    #contact {
+      background: var(--mid-navy);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-info p {
+      color: var(--text-dim);
+      line-height: 1.9;
+      margin-bottom: 40px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .contact-detail-icon {
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      background: rgba(0, 212, 255, 0.05);
+    }
+
+    .contact-detail-text {
+      color: var(--text-dim);
+    }
+
+    .contact-detail-text strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .wa-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding: 14px 28px;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: transform .3s, box-shadow .3s;
+      box-shadow: 0 0 20px rgba(37, 211, 102, 0.25);
+    }
+
+    .wa-contact-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 40px rgba(37, 211, 102, 0.45);
+    }
+
+    .wa-contact-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: #fff;
+      flex-shrink: 0;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(0, 10, 30, 0.6);
+      border: 1px solid rgba(0, 212, 255, 0.15);
+      color: var(--text-primary);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color .3s;
+      resize: none;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      border-color: var(--neon-blue);
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .form-field select {
+      color: var(--text-dim);
+    }
+
+    .form-field select option {
+      background: var(--mid-navy);
+    }
+
+    .form-submit {
+      padding: 16px;
+      background: transparent;
+      border: 1px solid var(--neon-blue);
+      color: var(--neon-blue);
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: color .3s;
+    }
+
+    .form-submit::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--neon-blue);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s;
+      z-index: -1;
+    }
+
+    .form-submit:hover {
+      color: var(--deep-navy);
+    }
+
+    .form-submit:hover::before {
+      transform: scaleX(1);
+    }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      color: var(--neon-blue);
+      font-family: 'Orbitron', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      background: rgba(0, 212, 255, 0.05);
+      animation: fadeUp .5s ease;
+    }
+
+    /* ════ WHATSAPP FLOAT ════ */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .wa-tooltip {
+      background: rgba(2, 11, 24, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(37, 211, 102, 0.3);
+      color: #fff;
+      padding: 10px 16px;
+      white-space: nowrap;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      border-radius: 4px;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: opacity .3s, transform .3s;
+      pointer-events: none;
+    }
+
+    .wa-float:hover .wa-tooltip {
+      opacity: 1;
+      transform: none;
+    }
+
+    .wa-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #25d366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45), 0 0 0 0 rgba(37, 211, 102, 0.4);
+      animation: waPulse 2.5s ease-in-out infinite;
+      text-decoration: none;
+      transition: transform .3s;
+    }
+
+    .wa-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .wa-btn svg {
+      width: 32px;
+      height: 32px;
+      fill: #fff;
+    }
+
+    @keyframes waPulse {
+      0% {
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45), 0 0 0 0 rgba(37, 211, 102, 0.4);
+      }
+
+      70% {
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45), 0 0 0 16px rgba(37, 211, 102, 0);
+      }
+
+      100% {
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45), 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+    }
+
+    /* ════ FOOTER ════ */
+    footer {
+      position: relative;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.6);
+      border-top: 1px solid rgba(0, 212, 255, 0.1);
+      padding: 60px 60px 30px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: var(--text-dim);
+      margin-top: 18px;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-col ul a {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .footer-col ul a:hover {
+      color: var(--text-primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(0, 212, 255, 0.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: border-color .3s, color .3s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--neon-blue);
+      color: var(--neon-blue);
+    }
+
+    /* ════ REVEAL ════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ════ LEAD CAPTURE POPUP ════ */
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(2, 5, 16, 0.88);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .4s ease;
+    }
+
+    .popup-backdrop.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .popup-box {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(145deg, #020f22, #041830);
+      border: 1px solid rgba(0, 212, 255, 0.25);
+      padding: 50px 44px 40px;
+      transform: translateY(30px) scale(0.96);
+      transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+      overflow: hidden;
+    }
+
+    .popup-backdrop.show .popup-box {
+      transform: translateY(0) scale(1);
+    }
+
+    /* corner accents */
+    .popup-box::before,
+    .popup-box::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+    }
+
+    .popup-box::before {
+      top: 0;
+      left: 0;
+      border-top: 2px solid var(--neon-blue);
+      border-left: 2px solid var(--neon-blue);
+    }
+
+    .popup-box::after {
+      bottom: 0;
+      right: 0;
+      border-bottom: 2px solid var(--neon-blue);
+      border-right: 2px solid var(--neon-blue);
+    }
+
+    /* glow blob */
+    .popup-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.07) 0%, transparent 70%);
+      top: -80px;
+      right: -80px;
+      pointer-events: none;
+    }
+
+    .popup-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      padding: 6px 14px;
+      margin-bottom: 22px;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      color: var(--neon-blue);
+      text-transform: uppercase;
+    }
+
+    .popup-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--neon-blue);
+      animation: pulseDot 1.5s infinite;
+    }
+
+    .popup-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.45rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #fff 0%, var(--neon-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .popup-sub {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    /* input group */
+    .popup-input-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .popup-prefix {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.9rem;
+      color: var(--neon-blue);
+      border-right: 1px solid rgba(0, 212, 255, 0.2);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .popup-input {
+      width: 100%;
+      padding: 16px 16px 16px 62px;
+      background: rgba(0, 15, 40, 0.7);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      color: var(--text-primary);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      outline: none;
+      transition: border-color .3s, box-shadow .3s;
+    }
+
+    .popup-input:focus {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.08);
+    }
+
+    .popup-input.error {
+      border-color: #ff4444;
+      box-shadow: 0 0 0 3px rgba(255, 68, 68, 0.08);
+    }
+
+    .popup-input.success {
+      border-color: #25d366;
+      box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.08);
+    }
+
+    .popup-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    /* validation message */
+    .popup-validation {
+      min-height: 20px;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+      padding-left: 4px;
+      transition: color .3s;
+    }
+
+    .popup-validation.err {
+      color: #ff6666;
+    }
+
+    .popup-validation.ok {
+      color: #25d366;
+    }
+
+    /* submit */
+    .popup-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--neon-blue), #0070dd);
+      color: var(--deep-navy);
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s, box-shadow .3s;
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    }
+
+    .popup-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(0, 212, 255, 0.5);
+    }
+
+    .popup-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .popup-submit .btn-loader {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--deep-navy);
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      margin: 0 auto;
+    }
+
+    .popup-submit.loading .btn-text {
+      display: none;
+    }
+
+    .popup-submit.loading .btn-loader {
+      display: block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* skip */
+    .popup-skip {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--text-dim);
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: color .3s;
+      border: none;
+      background: none;
+      width: 100%;
+    }
+
+    .popup-skip:hover {
+      color: var(--text-primary);
+    }
+
+    /* success state */
+    .popup-success {
+      display: none;
+      text-align: center;
+      padding: 10px 0 6px;
+    }
+
+    .popup-success-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    .popup-success-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--neon-blue);
+      margin-bottom: 10px;
+    }
+
+    .popup-success-msg {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    /* ════ RESPONSIVE ════ */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
+
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 16px 24px;
+      }
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      section {
+        padding: 80px 24px;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        padding: 40px 24px 20px;
+      }
+
+      .globe-wrap {
+        width: 280px;
+        height: 280px;
+      }
+
+      .burst-lines {
+        width: 380px;
+        height: 380px;
+      }
+
+      .burst-line {
+        height: 190px;
+      }
+
+      .map-frame-wrap {
+        height: 320px;
+      }
+
+      .map-header {
+        padding: 60px 24px 40px;
+      }
+
+      .cta-form {
+        flex-direction: column;
+      }
+
+      .cta-input {
+        border-right: 1px solid rgba(0, 212, 255, 0.3);
+        border-bottom: none;
+      }
+
+      .map-overlay-label {
+        font-size: 0.65rem;
+        padding: 8px 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <!-- STARS -->
+  <canvas id="stars"></canvas>
+
+  <!-- ════ LEAD CAPTURE POPUP ════ -->
+  <div class="popup-backdrop" id="popupBackdrop">
+    <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+      <div class="popup-glow"></div>
+
+      <!-- FORM STATE -->
+      <div id="popupFormState">
+        
+        <div class="popup-title" id="popupTitle">
+          <img src="Nova_logo.png" height="75px" width="150px">
+          <br>
+          Welcome to <br>NOVA DIGITAL SERVICES!</div>
+        <p class="popup-sub">Enter your phone number & our expert team will call you back within minutes.</p>
+
+        <div class="popup-input-wrap">
+          <div class="popup-prefix">+91</div>
+          <input class="popup-input" id="popupPhone" type="tel" maxlength="10" placeholder="9030200444"
+            autocomplete="tel" inputmode="numeric" oninput="validatePopupPhone(this)">
+        </div>
+        <div class="popup-validation" id="popupValidation">&nbsp;</div>
+
+        <button class="popup-submit" id="popupSubmitBtn" onclick="submitPopup()">
+          <span class="btn-text">📞 &nbsp; Call Me Back</span>
+          <div class="btn-loader"></div>
+        </button>
+        <button class="popup-skip" onclick="closePopup()">Skip for now →</button>
+      </div>
+
+      <!-- SUCCESS STATE -->
+      <div class="popup-success" id="popupSuccess">
+        <div class="popup-success-icon">✅</div>
+        <div class="popup-success-title">We'll Call You Soon!</div>
+        <p class="popup-success-msg">Your number has been saved.<br>Our team will contact you shortly on <strong
+            id="popupConfirmNum"></strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ WHATSAPP FLOATING BUTTON ════ -->
+  <div class="wa-float">
+    <div class="wa-tooltip">💬 Chat on WhatsApp</div>
+    <a class="wa-btn"
+      href="https://wa.me/919030200407?text=Hello%2C%20I%27m%20interested%20in%20Nova%20Digital%20Services!"
+      target="_blank" rel="noopener" aria-label="WhatsApp Chat">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- ════ MOBILE DRAWER ════ -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#why" onclick="closeMenu()">Why Us</a>
+    <a href="#map-section" onclick="closeMenu()">Location</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <div class="mob-divider"></div>
+    <a href="#contact" class="mob-cta" onclick="closeMenu()">Get Started</a>
+    <a href="https://wa.me/919030200407?text=Hello%2C%20I%27m%20interested%20in%20Nova%20Digital%20Services!"
+      target="_blank" class="mob-whatsapp">
+      <svg viewBox="0 0 24 24" width="20" height="20" style="fill:#fff;flex-shrink:0">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+      WhatsApp Us
+    </a>
+  </div>
+
+  <!-- ════ NAVBAR ════ -->
+  <nav>
+    <a href="#hero" class="nav-logo"><img src="Nova_logo.png" height="100px" width="200px"></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#map-section">Location</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get Started</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle Menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ════ HERO ════ -->
+  <section id="hero">
+    <div class="globe-wrap">
+      <div class="globe-ring"></div>
+      <div class="globe-ring"></div>
+      <div class="globe-ring"></div>
+      <div class="globe-ring"></div>
+    </div>
+    <div class="burst-lines" id="burstLines"></div>
+    <div class="hero-eyebrow">Empowering Future &nbsp;•&nbsp; Delivering Excellence</div>
+    <h1 class="hero-title-1">
+      <span data-text="NOVA">
+        NOVA
+        <svg class="star" viewBox="0 0 24 24">
+          <polygon points="12,0 15,9 24,12 15,15 12,24 9,15 0,12 9,9" />
+        </svg>
+      </span>
+    </h1>
+    <h2 class="hero-title-2">
+      <span>DIGITAL SERVICES</span>
+    </h2>
+    <p class="hero-tagline">Solar &nbsp;&nbsp;·&nbsp;&nbsp; Internet, TV & OTT &nbsp;&nbsp;·&nbsp;&nbsp; R.O. Solutions
+      &nbsp;&nbsp;·&nbsp;&nbsp;<br> NELLORE</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="https://wa.me/919030200407?text=Hello%2C%20I%27m%20interested%20in%20Nova%20Digital%20Services!"
+        target="_blank" class="btn-whatsapp-hero">
+        <svg viewBox="0 0 24 24" width="18" height="18" style="fill:#fff;flex-shrink:0">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+        WhatsApp Us
+      </a>
+      <a href="#contact" class="btn-ghost">Contact Us</a>
+    </div>
+    <div class="scroll-ind"><span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-track">
+      <div class="stat-item"><span class="stat-num">50+</span><span class="stat-label">Solar Installations</span></div>
+      <div class="stat-item stat-sep">◆</div>
+      <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">Internet Connections</span>
+      </div>
+      <div class="stat-item stat-sep">◆</div>
+      <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">R.O. Systems Deployed</span>
+      </div>
+      <div class="stat-item stat-sep">◆</div>
+      <div class="stat-item"><span class="stat-num">98%</span><span class="stat-label">Customer Satisfaction</span>
+      </div>
+      <div class="stat-item stat-sep">◆</div>
+      <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">Years of Excellence</span></div>
+      <div class="stat-item stat-sep">◆</div>
+      <div class="stat-item"><span class="stat-num">50+</span><span class="stat-label">Solar Installations</span></div>
+      <div class="stat-item stat-sep">◆</div>
+      <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">Internet Connections</span>
+      </div>
+      <div class="stat-item stat-sep">◆</div>
+      <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">R.O. Systems Deployed</span>
+      </div>
+      <div class="stat-item stat-sep">◆</div>
+      <div class="stat-item"><span class="stat-num">98%</span><span class="stat-label">Customer Satisfaction</span>
+      </div>
+      <div class="stat-item stat-sep">◆</div>
+      <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">Years of Excellence</span></div>
+      <div class="stat-item stat-sep">◆</div>
+    </div>
+  </div>
+
+  <!-- ════ CTA ════ -->
+  <section id="cta">
+    <div class="cta-title reveal">Ready to Power Your Future?</div>
+    <p class="cta-sub reveal">Get a free consultation today — no commitment required.</p>
+    <div class="cta-form reveal">
+      <input class="cta-input" id="ctaPhone" type="text" placeholder="Enter your phone number…">
+      <button class="cta-submit" onclick="handleCTASubmit()">Request Call</button>
+    </div>
+    <div class="success-msg" id="ctaSuccess">✓ &nbsp; WE'LL CONTACT YOU SHORTLY</div>
+  </section>
+
+  <!-- ════ SERVICES ════ -->
+  <section id="services">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">What We Offer</div>
+      <h2 class="section-title">Our Services</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="services-grid">
+      <div id="solar-background-card" class="service-card solar-card reveal">
+        <div class="card-glow"></div>
+        <div class="card-icon-wrap">
+          <div class="card-icon-3d">
+            <div class="icon-face front">☀️</div>
+          </div>
+        </div>
+        <div class="card-tag">Clean Energy</div>
+        <h3 class="card-title" style="color:#ffd700;">Solar Power</h3>
+        <p class="card-desc">Harnessing the infinite power of the sun to deliver sustainable, cost-efficient energy
+          solutions for homes and businesses.</p>
+        <ul class="card-features">
+          <li>Rooftop Solar Panel Installation</li>
+          <li>Solar Inverter & Battery Systems</li>
+          <li>Net Metering & Grid Integration</li>
+          <li>AMC & Maintenance Support</li>
+        </ul>
+        <a href="https://wa.me/919030200407?text=I%27m%20interested%20in%20Solar%20Power%20services" target="_blank"
+          class="card-cta">
+          Enquire Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+      <div id="net-background-card" class="service-card internet-card reveal">
+        <div class="card-glow"></div>
+        <div class="card-icon-wrap">
+          <div class="card-icon-3d">
+            <div class="icon-face front">🌐</div>
+          </div>
+        </div>
+        <div class="card-tag">High Speed</div>
+        <h3 class="card-title" style="color:#00d4ff;">Internet</h3>
+        <p class="card-desc">Ultra-fast, reliable broadband and fiber internet connectivity engineered to keep you ahead
+          in the digital world.</p>
+        <ul class="card-features">
+          <li>Fiber Optic Broadband</li>
+          <li>Leased Line & Enterprise Plans</li>
+          <li>Wi-Fi Setup & Network Design</li>
+          <li>Good Technical Support</li>
+        </ul>
+        <a href="https://wa.me/919030200407?text=I%27m%20interested%20in%20Internet%20services" target="_blank"
+          class="card-cta">
+          Enquire Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+      <div id="ro-background-card" class="service-card ro-card reveal">
+        <div class="card-glow"></div>
+        <div class="card-icon-wrap">
+          <div class="card-icon-3d">
+            <div class="icon-face front">💧</div>
+          </div>
+        </div>
+        <div class="card-tag">Pure Water</div>
+        <h3 class="card-title" style="color:#00ff88;">R.O. Systems</h3>
+        <p class="card-desc">Advanced Reverse Osmosis water purification technology ensuring access to pure, safe,
+          mineral-balanced drinking water.</p>
+        <ul class="card-features">
+          <li>Domestic & Commercial R.O. Units</li>
+          <li>Multi-Stage Filtration Systems</li>
+          <li>UV & Alkaline Add-ons</li>
+          <li>Installation, Repair & AMC</li>
+        </ul>
+        <a href="https://wa.me/919030200407?text=I%27m%20interested%20in%20R.O.%20System%20services" target="_blank"
+          class="card-cta">
+          Enquire Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ WHY US ════ -->
+  <section id="why">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Our Advantage</div>
+      <h2 class="section-title">Why Nova Digital?</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><span class="why-icon">🏆</span>
+        <div class="why-title">Certified Experts</div>
+        <p class="why-text">Our certified professionals bring deep expertise across solar, networking, and water
+          treatment domains.</p>
+      </div>
+      <div class="why-card reveal"><span class="why-icon">⚡</span>
+        <div class="why-title">Rapid Deployment</div>
+        <p class="why-text">From consultation to installation, we deliver swift deployments that minimise downtime and
+          maximise value.</p>
+      </div>
+      <div class="why-card reveal"><span class="why-icon">🛡️</span>
+        <div class="why-title">Trusted Warranty</div>
+        <p class="why-text">All products and installations come backed by comprehensive warranties and dedicated
+          after-sales support.</p>
+      </div>
+      <div class="why-card reveal"><span class="why-icon">📡</span>
+        <div class="why-title">Technical Support</div>
+        <p class="why-text">Ensuring your systems run at peak performance at all times.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════ GOOGLE MAP ════ -->
+  <section id="map-section">
+    <div class="map-header">
+      <div class="section-eyebrow reveal">Find Us</div>
+      <h2 class="section-title reveal">Our Location</h2>
+      <div class="section-line reveal"></div>
+    </div>
+    <div class="map-frame-wrap reveal">
+      <!--
+      HOW TO GET YOUR OWN EMBED URL:
+      1. Go to maps.google.com
+      2. Search your exact shop address in Nellore
+      3. Click Share → Embed a map → Copy HTML
+      4. Replace the src="..." below with your copied URL
+    -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3863.8135550261877!2d79.96865477516049!3d14.437905886029379!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4cf3c94f95b687%3A0x16204fda537ff9b2!2sNOVA%20DIGITAL%20SERVICES!5e0!3m2!1sen!2sin!4v1775299613133!5m2!1sen!2sin"
+        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" title="Nova Digital Services Location — Nellore">
+      </iframe>
+      <div class="map-overlay-label">
+        <div class="map-pulse"></div>
+        Nova Digital Services — Nellore, Andhra Pradesh
+      </div>
+      <a class="map-directions-btn"
+        href="https://www.google.com/maps/search/Nova+Digital+Services+Nellore+Andhra+Pradesh" target="_blank"
+        rel="noopener">
+        📍 Get Directions →
+      </a>
+    </div>
+  </section>
+
+  <!-- ════ CONTACT ════ -->
+  <section id="contact">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Reach Out</div>
+      <h2 class="section-title">Contact Us</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Let's Build Something<br>Extraordinary</h3>
+        <p>Whether you're looking to switch to Solar, upgrade your Internet, TV & OTT, or install a pure water system —
+          our team
+          is ready to craft the perfect solution for your needs.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text"><strong>Our Office</strong>NOVA DIGITAL SERVICES <br>1st FLOOR, NARAYANA
+            COMPLEX, <br>OPP. KVR PETROL BUNK, <br>NELLORE – 524001</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text"><strong>Phone</strong>+91 9030200444</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div class="contact-detail-text"><strong>Email</strong>novadigitalservices.nellore@gmail.com</div>
+        </div>
+        <a class="wa-contact-btn"
+          href="https://wa.me/919030200407?text=Hello%2C%20I%27m%20interested%20in%20Nova%20Digital%20Services!"
+          target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-field"><input type="text" placeholder="Your Name" id="fname"></div>
+          <div class="form-field"><input type="tel" placeholder="Phone Number" id="fphone"></div>
+        </div>
+        <div class="form-field"><input type="email" placeholder="Email Address" id="femail"></div>
+        <div class="form-field">
+          <select id="fservice">
+            <option value="" disabled selected>Select Service</option>
+            <option>Solar Power</option>
+            <option>Internet, TV & OTT Connection</option>
+            <option>R.O. System</option>
+            <option>All Services</option>
+          </select>
+        </div>
+        <div class="form-field"><textarea rows="4" placeholder="Your Message…" id="fmsg"></textarea></div>
+        <button class="form-submit" onclick="handleFormSubmit()">Send via WhatsApp →</button>
+        <div class="success-msg" id="formSuccess">✓ &nbsp; OPENING WHATSAPP — WE'LL BE IN TOUCH SOON!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ FOOTER ════ -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo"><a href="#hero" class="nav-logo"><img src="Nova_logo.png" height="100px"
+              width="200px"></a></div>
+        <p>Delivering cutting-edge Solar, Internet, and R.O. solutions — powering a cleaner, connected, healthier
+          Nellore.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Solar Power</a></li>
+          <li><a href="#services">Internet</a></li>
+          <li><a href="#services">R.O. Systems</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Nova Digital Services, Nellore. All rights reserved.</div>
+      <!-- <div class="footer-socials">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">tw</a>
+        <a href="#" class="social-btn">yt</a>
+      </div> -->
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+  <script>
+    /* ════ MOBILE MENU ════ */
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const burger = document.getElementById('hamburger');
+      const isOpen = menu.classList.toggle('open');
+      burger.classList.toggle('open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+    /* ════ CURSOR ════ */
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    if (window.matchMedia('(pointer: fine)').matches && cursor) {
+      document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+        ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px';
+      });
+      document.querySelectorAll('a,button,.service-card,.why-card').forEach(el => {
+        el.addEventListener('mouseenter', () => { ring.style.width = '60px'; ring.style.height = '60px'; ring.style.borderColor = 'rgba(0,212,255,0.7)'; });
+        el.addEventListener('mouseleave', () => { ring.style.width = '40px'; ring.style.height = '40px'; ring.style.borderColor = 'rgba(0,212,255,0.4)'; });
+      });
+    }
+
+    /* ════ STARS ════ */
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let W, H, stars = [];
+    function initStars() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      stars = Array.from({ length: 180 }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() * 1.4 + 0.2, o: Math.random() * 0.6 + 0.1, d: Math.random() > .5 ? 1 : -1
+      }));
+    }
+    function drawStars() {
+      ctx.clearRect(0, 0, W, H);
+      stars.forEach(s => {
+        s.o += 0.003 * s.d; if (s.o >= 0.7 || s.o <= 0.05) s.d *= -1;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(180,220,255,${s.o})`; ctx.fill();
+      });
+      requestAnimationFrame(drawStars);
+    }
+    window.addEventListener('resize', initStars);
+    initStars(); drawStars();
+
+    /* ════ BURST LINES ════ */
+    const burstWrap = document.getElementById('burstLines');
+    for (let i = 0; i < 16; i++) {
+      const line = document.createElement('div'); line.className = 'burst-line';
+      line.style.transform = `rotate(${i * 22.5}deg)`; line.style.opacity = Math.random() * 0.4 + 0.1;
+      burstWrap.appendChild(line);
+    }
+
+    /* ════ SCROLL REVEAL ════ */
+    const revObs = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+    /* ════ PARALLAX ════ */
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const gw = document.querySelector('.globe-wrap');
+      if (gw) gw.style.transform = `translate(-50%,-50%) rotate(${y * .05}deg) translateY(${y * .2}px)`;
+      const ht = document.querySelector('.hero-title');
+      if (ht) ht.style.transform = `translateY(${y * .15}px)`;
+    });
+
+    /* ════ COUNTERS ════ */
+    setTimeout(() => {
+      document.querySelectorAll('.stat-num').forEach(el => {
+        const text = el.textContent, num = parseInt(text.replace(/\D/g, '')), suffix = text.replace(/[\d]/g, '');
+        let s = 0, step = num / 50;
+        const t = setInterval(() => { s += step; if (s >= num) { s = num; clearInterval(t); } el.textContent = Math.floor(s) + suffix; }, 30);
+      });
+    }, 800);
+
+    /* ════ FORMS ════ */
+    function handleCTASubmit() {
+      const input = document.getElementById('ctaPhone');
+      if (!input.value.trim()) { input.style.borderColor = '#ff4444'; return; }
+      document.querySelector('.cta-form').style.display = 'none';
+      document.getElementById('ctaSuccess').style.display = 'block';
+    }
+    function handleFormSubmit() {
+      const name = document.getElementById('fname').value.trim();
+      const phone = document.getElementById('fphone').value.trim();
+      const service = document.getElementById('fservice').value;
+      const msg = document.getElementById('fmsg').value.trim();
+      if (!name || !phone) {
+        if (!name) document.getElementById('fname').style.borderColor = '#ff4444';
+        if (!phone) document.getElementById('fphone').style.borderColor = '#ff4444';
+        return;
+      }
+      const waText = encodeURIComponent(`Hello Nova Digital Services!\n\nName: ${name}\nPhone: ${phone}\nService: ${service || 'General Enquiry'}\nMessage: ${msg || '—'}`);
+      window.open(`https://wa.me/919030200407?text=${waText}`, '_blank');
+      document.querySelector('.contact-form').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+
+    /* ════ LEAD CAPTURE POPUP ════ */
+
+    // ── Config: replace with your actual WhatsApp number & Google Apps Script URL ──
+    const POPUP_WA_NUMBER = '919030200407';          // your WhatsApp number (with country code, no +)
+    const SHEET_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzwutwZZQ16vmBEIwvSg9aIi1cCJMAIA0FsnWz2HMJili2Titrh86YTtUTPFfZQxP05RA/exec';                       // optional: Google Apps Script Web App URL to save to sheet
+    // ────────────────────────────────────────────────────────────────────────────────
+    const POPUP_SECRET_TOKEN = 'optional-secret-token-123';
+    const POPUP_SKIP_KEY = 'nova_popup_skipped';
+    const POPUP_DONE_KEY = 'nova_popup_done';
+    const POPUP_DELAY_MS = 1800;                    // show after 1.8 seconds
+
+    function showPopup() {
+      // don't show if already submitted or skipped this session
+      if (sessionStorage.getItem(POPUP_DONE_KEY)) return;
+      if (sessionStorage.getItem(POPUP_SKIP_KEY)) return;
+      const backdrop = document.getElementById('popupBackdrop');
+      backdrop.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      // auto-focus input
+      setTimeout(() => { const inp = document.getElementById('popupPhone'); if (inp) inp.focus(); }, 450);
+    }
+
+    function closePopup() {
+      sessionStorage.setItem(POPUP_SKIP_KEY, '1');
+      const backdrop = document.getElementById('popupBackdrop');
+      backdrop.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    // phone validation: exactly 10 digits, no other chars
+    function validatePopupPhone(input) {
+      // strip any non-digit character as user types
+      input.value = input.value.replace(/\D/g, '').slice(0, 10);
+      const val = input.value;
+      const msgEl = document.getElementById('popupValidation');
+      const btn = document.getElementById('popupSubmitBtn');
+
+      if (val.length === 0) {
+        input.classList.remove('error', 'success');
+        msgEl.textContent = '\u00a0';
+        msgEl.className = 'popup-validation';
+        btn.disabled = true;
+        return false;
+      }
+      if (val.length < 10) {
+        input.classList.add('error'); input.classList.remove('success');
+        msgEl.textContent = `⚠ Enter remaining ${10 - val.length} digit${10 - val.length > 1 ? 's' : ''}`;
+        msgEl.className = 'popup-validation err';
+        btn.disabled = true;
+        return false;
+      }
+      // exactly 10 digits — check valid Indian mobile (starts with 6-9)
+      if (!/^[6-9]\d{9}$/.test(val)) {
+        input.classList.add('error'); input.classList.remove('success');
+        msgEl.textContent = '⚠ Enter a valid Indian mobile number';
+        msgEl.className = 'popup-validation err';
+        btn.disabled = true;
+        return false;
+      }
+      input.classList.add('success'); input.classList.remove('error');
+      msgEl.textContent = '✓ Looks good!';
+      msgEl.className = 'popup-validation ok';
+      btn.disabled = false;
+      return true;
+    }
+
+    async function submitPopup() {
+      const input = document.getElementById('popupPhone');
+      if (!validatePopupPhone(input)) return;
+
+      const phone = input.value.trim();
+      const btn = document.getElementById('popupSubmitBtn');
+      btn.classList.add('loading'); btn.disabled = true;
+
+      // 1. Save to Google Sheet (if webhook configured)
+      if (SHEET_WEBHOOK) {
+        try {
+          await fetch(SHEET_WEBHOOK, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              token: POPUP_SECRET_TOKEN,
+              phone: '+91' + phone,
+              source: 'Popup',
+              page: window.location.href,
+              timestamp: new Date().toISOString()
+            })
+          });
+        } catch (e) { console.warn('Sheet save failed:', e); }
+      }
+
+      // 2. Mark done in session
+      sessionStorage.setItem(POPUP_DONE_KEY, '1');
+
+      // 3. Show success screen
+      document.getElementById('popupFormState').style.display = 'none';
+      document.getElementById('popupConfirmNum').textContent = '+91 ' + phone;
+      document.getElementById('popupSuccess').style.display = 'block';
+
+      // 4. Send WhatsApp message to configured number (opens in new tab)
+      /* const waMsg = encodeURIComponent(
+        `🔔 *New Lead — Nova Digital Services*\n\nPhone: +91 ${phone}\nSource: Website Popup\nTime: ${new Date().toLocaleString('en-IN')}`
+      );
+      setTimeout(() => {
+        window.open(`https://wa.me/${POPUP_WA_NUMBER}?text=${waMsg}`, '_blank');
+      }, 600);
+      */
+
+      // 5. Auto-close popup after 3s
+      setTimeout(closePopup, 3000);
+    }
+
+    // close on backdrop click
+    document.getElementById('popupBackdrop').addEventListener('click', function (e) {
+      if (e.target === this) closePopup();
+    });
+    // close on ESC (but keep site menu ESC too)
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('mobileMenu').classList.contains('open')) closeMenu();
+        else closePopup();
+      }
+    });
+    // allow enter key to submit
+    document.getElementById('popupPhone').addEventListener('keydown', e => {
+      if (e.key === 'Enter') submitPopup();
+    });
+
+    // init button disabled state
+    document.getElementById('popupSubmitBtn').disabled = true;
+
+    // show popup after delay
+    setTimeout(showPopup, POPUP_DELAY_MS);
+
+
+
+    /* ════ CARD TILT ════ */
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = `translateY(-8px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  </script>
+</body>
+
+</html>
